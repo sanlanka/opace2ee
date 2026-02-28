@@ -3,13 +3,13 @@ use crate::traits::ProtocolAdapter;
 
 /// Dimension 7: Cryptographic Primitives (8%) — 5 tests
 pub fn run(adapter: &mut dyn ProtocolAdapter) -> DimensionResult {
-    let mut tests = Vec::new();
-
-    tests.push(test_aead_cipher(adapter));
-    tests.push(test_key_derivation(adapter));
-    tests.push(test_signature_scheme(adapter));
-    tests.push(test_dh_agreement(adapter));
-    tests.push(test_key_zeroization(adapter));
+    let tests = vec![
+        test_aead_cipher(adapter),
+        test_key_derivation(adapter),
+        test_signature_scheme(adapter),
+        test_dh_agreement(adapter),
+        test_key_zeroization(adapter),
+    ];
 
     let score = tests.iter().filter(|t| t.passed).count() as f64 * 2.0;
 

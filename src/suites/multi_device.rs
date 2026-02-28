@@ -3,12 +3,12 @@ use crate::traits::ProtocolAdapter;
 
 /// Dimension 9: Multi-Device Security (8%) — 4 tests
 pub fn run(adapter: &mut dyn ProtocolAdapter) -> DimensionResult {
-    let mut tests = Vec::new();
-
-    tests.push(test_per_device_keys(adapter));
-    tests.push(test_independent_sessions(adapter));
-    tests.push(test_device_isolation(adapter));
-    tests.push(test_cross_device_sync(adapter));
+    let tests = vec![
+        test_per_device_keys(adapter),
+        test_independent_sessions(adapter),
+        test_device_isolation(adapter),
+        test_cross_device_sync(adapter),
+    ];
 
     let score = tests.iter().filter(|t| t.passed).count() as f64 * 2.5;
 

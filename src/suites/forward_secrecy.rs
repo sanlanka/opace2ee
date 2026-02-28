@@ -3,13 +3,13 @@ use crate::traits::ProtocolAdapter;
 
 /// Dimension 2: Forward Secrecy (15%) — 5 tests
 pub fn run(adapter: &mut dyn ProtocolAdapter) -> DimensionResult {
-    let mut tests = Vec::new();
-
-    tests.push(test_chain_key_ratchets(adapter));
-    tests.push(test_root_key_changes_on_dh_ratchet(adapter));
-    tests.push(test_old_keys_cannot_decrypt_new(adapter));
-    tests.push(test_per_message_keys(adapter));
-    tests.push(test_key_erasure(adapter));
+    let tests = vec![
+        test_chain_key_ratchets(adapter),
+        test_root_key_changes_on_dh_ratchet(adapter),
+        test_old_keys_cannot_decrypt_new(adapter),
+        test_per_message_keys(adapter),
+        test_key_erasure(adapter),
+    ];
 
     let score = tests.iter().filter(|t| t.passed).count() as f64 * 2.0;
 

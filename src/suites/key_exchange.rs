@@ -3,22 +3,13 @@ use crate::traits::ProtocolAdapter;
 
 /// Dimension 1: Key Exchange (12%) — 5 tests
 pub fn run(adapter: &mut dyn ProtocolAdapter) -> DimensionResult {
-    let mut tests = Vec::new();
-
-    // Test 1: X3DH establishes a shared session
-    tests.push(test_x3dh_session_establishment(adapter));
-
-    // Test 2: Session works without one-time prekey
-    tests.push(test_x3dh_without_onetime_prekey(adapter));
-
-    // Test 3: Signed prekey signature verification
-    tests.push(test_signed_prekey_verification(adapter));
-
-    // Test 4: Different sessions produce different root keys
-    tests.push(test_unique_sessions(adapter));
-
-    // Test 5: Messages encrypt/decrypt after X3DH
-    tests.push(test_post_x3dh_messaging(adapter));
+    let tests = vec![
+        test_x3dh_session_establishment(adapter),
+        test_x3dh_without_onetime_prekey(adapter),
+        test_signed_prekey_verification(adapter),
+        test_unique_sessions(adapter),
+        test_post_x3dh_messaging(adapter),
+    ];
 
     let score = tests.iter().filter(|t| t.passed).count() as f64 * 2.0;
 

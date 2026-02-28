@@ -3,12 +3,12 @@ use crate::traits::ProtocolAdapter;
 
 /// Dimension 5: Group Security (10%) — 4 tests
 pub fn run(adapter: &mut dyn ProtocolAdapter) -> DimensionResult {
-    let mut tests = Vec::new();
-
-    tests.push(test_group_encrypt_decrypt(adapter));
-    tests.push(test_group_non_member_rejection(adapter));
-    tests.push(test_group_unique_ciphertext(adapter));
-    tests.push(test_group_pcs_limitation(adapter));
+    let tests = vec![
+        test_group_encrypt_decrypt(adapter),
+        test_group_non_member_rejection(adapter),
+        test_group_unique_ciphertext(adapter),
+        test_group_pcs_limitation(adapter),
+    ];
 
     let score = tests.iter().filter(|t| t.passed).count() as f64 * 2.5;
 

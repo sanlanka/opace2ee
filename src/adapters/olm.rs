@@ -43,6 +43,12 @@ pub struct OlmAdapter {
     next_session_id: u64,
 }
 
+impl Default for OlmAdapter {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl OlmAdapter {
     pub fn new() -> Self {
         Self {
@@ -74,7 +80,7 @@ impl ProtocolAdapter for OlmAdapter {
     fn generate_identity(&mut self, id: &str) -> Result<Identity> {
         let account = Account::new();
 
-        let ed25519_bytes = account.ed25519_key().as_bytes().clone();
+        let ed25519_bytes = *account.ed25519_key().as_bytes();
         let curve25519_bytes = account.curve25519_key().to_bytes();
 
         let identity = Identity {
@@ -206,7 +212,7 @@ impl ProtocolAdapter for OlmAdapter {
         // Also try matching Ed25519 key (public_key in Identity)
         if found_initiator.is_none() {
             for (id, state) in &self.identities {
-                if state.account.ed25519_key().as_bytes().clone() == *initiator_identity_key {
+                if *state.account.ed25519_key().as_bytes() == *initiator_identity_key {
                     found_initiator = Some(id.clone());
                     break;
                 }

@@ -48,6 +48,12 @@ pub struct SignalAdapter {
     next_reg_id: u32,
 }
 
+impl Default for SignalAdapter {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl SignalAdapter {
     pub fn new() -> Self {
         let runtime = tokio::runtime::Builder::new_current_thread()
@@ -451,10 +457,9 @@ impl ProtocolAdapter for SignalAdapter {
             self.runtime.block_on(async {
                 match ct_type {
                     CiphertextMessageType::PreKey => {
-                        let prekey_msg = signal::PreKeySignalMessage::try_from(
-                            bootstrap_ct.serialize().as_ref(),
-                        )
-                        .map_err(|e| anyhow!("Bad PreKeySignalMessage: {}", e))?;
+                        let prekey_msg =
+                            signal::PreKeySignalMessage::try_from(bootstrap_ct.serialize())
+                                .map_err(|e| anyhow!("Bad PreKeySignalMessage: {}", e))?;
                         signal::message_decrypt_prekey(
                             &prekey_msg,
                             &initiator_addr,
@@ -469,9 +474,8 @@ impl ProtocolAdapter for SignalAdapter {
                         .map_err(|e| anyhow!("Bootstrap decrypt failed: {}", e))
                     }
                     CiphertextMessageType::Whisper => {
-                        let signal_msg =
-                            signal::SignalMessage::try_from(bootstrap_ct.serialize().as_ref())
-                                .map_err(|e| anyhow!("Bad SignalMessage: {}", e))?;
+                        let signal_msg = signal::SignalMessage::try_from(bootstrap_ct.serialize())
+                            .map_err(|e| anyhow!("Bad SignalMessage: {}", e))?;
                         signal::message_decrypt_signal(
                             &signal_msg,
                             &initiator_addr,
@@ -521,7 +525,7 @@ impl ProtocolAdapter for SignalAdapter {
                 match ct_type {
                     CiphertextMessageType::PreKey => {
                         let prekey_msg =
-                            signal::PreKeySignalMessage::try_from(response_ct.serialize().as_ref())
+                            signal::PreKeySignalMessage::try_from(response_ct.serialize())
                                 .map_err(|e| anyhow!("Bad response PreKeySignalMessage: {}", e))?;
                         signal::message_decrypt_prekey(
                             &prekey_msg,
@@ -538,7 +542,7 @@ impl ProtocolAdapter for SignalAdapter {
                     }
                     CiphertextMessageType::Whisper => {
                         let signal_msg =
-                            signal::SignalMessage::try_from(response_ct.serialize().as_ref())
+                            signal::SignalMessage::try_from(response_ct.serialize())
                                 .map_err(|e| anyhow!("Bad response SignalMessage: {}", e))?;
                         signal::message_decrypt_signal(
                             &signal_msg,

@@ -3,13 +3,13 @@ use crate::traits::ProtocolAdapter;
 
 /// Dimension 6: Metadata Protection (10%) — 5 tests
 pub fn run(adapter: &mut dyn ProtocolAdapter) -> DimensionResult {
-    let mut tests = Vec::new();
-
-    tests.push(test_message_size_not_correlated(adapter));
-    tests.push(test_no_sender_identity_in_message(adapter));
-    tests.push(test_sealed_sender(adapter));
-    tests.push(test_message_padding(adapter));
-    tests.push(test_timing_metadata(adapter));
+    let tests = vec![
+        test_message_size_not_correlated(adapter),
+        test_no_sender_identity_in_message(adapter),
+        test_sealed_sender(adapter),
+        test_message_padding(adapter),
+        test_timing_metadata(adapter),
+    ];
 
     let score = tests.iter().filter(|t| t.passed).count() as f64 * 2.0;
 

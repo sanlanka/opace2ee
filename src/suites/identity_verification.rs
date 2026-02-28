@@ -3,12 +3,12 @@ use crate::traits::ProtocolAdapter;
 
 /// Dimension 8: Identity Verification (10%) — 4 tests
 pub fn run(adapter: &mut dyn ProtocolAdapter) -> DimensionResult {
-    let mut tests = Vec::new();
-
-    tests.push(test_safety_numbers(adapter));
-    tests.push(test_safety_number_changes_on_rekey(adapter));
-    tests.push(test_safety_number_symmetry(adapter));
-    tests.push(test_key_transparency(adapter));
+    let tests = vec![
+        test_safety_numbers(adapter),
+        test_safety_number_changes_on_rekey(adapter),
+        test_safety_number_symmetry(adapter),
+        test_key_transparency(adapter),
+    ];
 
     let score = tests.iter().filter(|t| t.passed).count() as f64 * 2.5;
 

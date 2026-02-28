@@ -3,13 +3,13 @@ use crate::traits::ProtocolAdapter;
 
 /// Dimension 4: Server Trust Model (15%) — 5 tests
 pub fn run(adapter: &mut dyn ProtocolAdapter) -> DimensionResult {
-    let mut tests = Vec::new();
-
-    tests.push(test_server_cannot_read_plaintext(adapter));
-    tests.push(test_ciphertext_integrity(adapter));
-    tests.push(test_tampered_message_rejected(adapter));
-    tests.push(test_replay_rejected(adapter));
-    tests.push(test_no_plaintext_in_metadata(adapter));
+    let tests = vec![
+        test_server_cannot_read_plaintext(adapter),
+        test_ciphertext_integrity(adapter),
+        test_tampered_message_rejected(adapter),
+        test_replay_rejected(adapter),
+        test_no_plaintext_in_metadata(adapter),
+    ];
 
     let score = tests.iter().filter(|t| t.passed).count() as f64 * 2.0;
 

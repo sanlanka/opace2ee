@@ -3,12 +3,12 @@ use crate::traits::ProtocolAdapter;
 
 /// Dimension 3: Post-Compromise Security (12%) — 4 tests
 pub fn run(adapter: &mut dyn ProtocolAdapter) -> DimensionResult {
-    let mut tests = Vec::new();
-
-    tests.push(test_dh_ratchet_heals(adapter));
-    tests.push(test_new_keys_after_compromise(adapter));
-    tests.push(test_healing_within_one_roundtrip(adapter));
-    tests.push(test_compromised_state_diverges(adapter));
+    let tests = vec![
+        test_dh_ratchet_heals(adapter),
+        test_new_keys_after_compromise(adapter),
+        test_healing_within_one_roundtrip(adapter),
+        test_compromised_state_diverges(adapter),
+    ];
 
     let score = tests.iter().filter(|t| t.passed).count() as f64 * 2.5;
 
