@@ -7,6 +7,7 @@ pub mod types;
 
 use anyhow::Result;
 
+use adapters::olm::OlmAdapter;
 use adapters::signal::SignalAdapter;
 use suites::AuditResult;
 use traits::ProtocolAdapter;
@@ -15,6 +16,7 @@ use traits::ProtocolAdapter;
 pub fn run_audit(protocol: &str) -> Result<AuditResult> {
     let mut adapter: Box<dyn ProtocolAdapter> = match protocol {
         "signal" => Box::new(SignalAdapter::new()),
+        "olm" => Box::new(OlmAdapter::new()),
         other => anyhow::bail!(
             "Unknown protocol: '{}'. Available: {}",
             other,
@@ -47,5 +49,5 @@ pub fn run_audit(protocol: &str) -> Result<AuditResult> {
 
 /// List all protocols that have registered adapters.
 pub fn available_protocols() -> Vec<&'static str> {
-    vec!["signal"]
+    vec!["signal", "olm"]
 }

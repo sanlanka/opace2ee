@@ -17,3 +17,4 @@ anyhow = "1"
 tokio = { version = "1", features = ["rt"] }
 uuid = { version = "1", features = ["v4"] }
 rand = "0.9"
+vodozemac = "0.9"
