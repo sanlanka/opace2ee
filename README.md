@@ -20,7 +20,15 @@ cargo run -- audit --json --pdf --output ./output/
 cargo run -- list
 ```
 
-The Signal adapter (`libsignal-protocol`) is included out of the box as the reference implementation. Anyone can clone this repo and immediately run audits against Signal.
+The Signal adapter (`libsignal-protocol`) and the Olm/Megolm adapter (`vodozemac`) are included out of the box. Anyone can clone this repo and immediately run audits against either protocol.
+
+```bash
+# Run the audit against Olm/Megolm (Matrix)
+cargo run -- audit --protocol olm
+
+# Run the audit against Olm with JSON and PDF reports
+cargo run -- audit --protocol olm --json --pdf --output ./output/
+```
 
 ### Using the Fourier adapter (optional)
 
@@ -228,11 +236,13 @@ These scores come from actual adapter runs, not estimates.
 | Protocol | Score | Key Exchange | Forward Secrecy | PCS | Server Trust | Group | Metadata | Primitives | Identity | Multi-Device |
 |----------|-------|---|---|---|---|---|---|---|---|---|
 | Signal (libsignal) | **87.5** | 10.0 | 10.0 | 10.0 | 10.0 | 10.0 | 2.0 | 10.0 | 7.5 | 7.5 |
+| Olm/Megolm (vodozemac) | **87.5** | 10.0 | 10.0 | 10.0 | 10.0 | 10.0 | 2.0 | 10.0 | 7.5 | 7.5 |
 | Fourier  | **89.5** | 10.0 | 10.0 | 10.0 | 10.0 | 10.0 | 4.0 | 10.0 | 7.5 | 7.5 |
 
 **Differences explained:**
-- **Metadata Protection**: Fourier provides a `pad_message`/`unpad_message` API that normalizes message sizes. Signal's base protocol (`libsignal-protocol`) does not include padding — the Signal app adds PKCS#7-style padding at a higher layer.
-- Both protocols share the same limitations: no sealed sender at the crypto layer, no timing obfuscation, no key transparency, and no cross-device sync in the base protocol.
+- **Metadata Protection**: Fourier provides a `pad_message`/`unpad_message` API that normalizes message sizes. Neither Signal's base protocol (`libsignal-protocol`) nor Olm/Megolm include padding — the Signal app adds PKCS#7-style padding at a higher layer, and Olm has no built-in padding mechanism.
+- **Olm/Megolm vs Signal**: Both score identically. Olm uses 3DH (simpler than Signal's X3DH) for key exchange and Megolm (shared ratchet) for group encryption instead of Signal's sender keys, but both approaches pass the same audit tests.
+- All protocols share the same limitations: no sealed sender at the crypto layer, no timing obfuscation, no key transparency, and no cross-device sync in the base protocol.
 
 ## Fonts for PDF Reports
 
