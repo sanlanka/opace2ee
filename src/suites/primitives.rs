@@ -34,11 +34,8 @@ fn setup_session(
 
     let ephemeral = adapter.get_ephemeral_key(&alice_session)?;
 
-    let bob_session = adapter.respond_to_session(
-        &format!("{}-bob", prefix),
-        &alice.x25519_public,
-        &ephemeral,
-    )?;
+    let bob_session =
+        adapter.respond_to_session(&format!("{}-bob", prefix), &alice.x25519_public, &ephemeral)?;
 
     Ok((alice_session, bob_session))
 }
@@ -117,7 +114,9 @@ fn test_signature_scheme(adapter: &mut dyn ProtocolAdapter) -> TestResult {
         let ct = adapter.encrypt(&alice_session, b"signature verified")?;
         let pt = adapter.decrypt(&bob_session, &ct)?;
         if pt != b"signature verified" {
-            return Err(anyhow::anyhow!("Post-signature-verification messaging failed"));
+            return Err(anyhow::anyhow!(
+                "Post-signature-verification messaging failed"
+            ));
         }
 
         Ok(())
@@ -127,8 +126,9 @@ fn test_signature_scheme(adapter: &mut dyn ProtocolAdapter) -> TestResult {
         name: "Digital signature scheme".to_string(),
         passed: result.is_ok(),
         detail: match result {
-            Ok(()) => "Digital signatures authenticate prekeys during session establishment"
-                .to_string(),
+            Ok(()) => {
+                "Digital signatures authenticate prekeys during session establishment".to_string()
+            }
             Err(e) => format!("Failed: {}", e),
         },
     }
@@ -172,7 +172,9 @@ fn test_key_zeroization(adapter: &mut dyn ProtocolAdapter) -> TestResult {
         // Verify the session state has real key material (non-zero)
         let snap = adapter.session_snapshot(&alice_session)?;
         if snap.root_key == [0u8; 32] {
-            return Err(anyhow::anyhow!("Root key is zero — session state not initialized"));
+            return Err(anyhow::anyhow!(
+                "Root key is zero — session state not initialized"
+            ));
         }
 
         // Verify the session is functional (keys are valid)
@@ -189,9 +191,7 @@ fn test_key_zeroization(adapter: &mut dyn ProtocolAdapter) -> TestResult {
         name: "Key material properly initialized".to_string(),
         passed: result.is_ok(),
         detail: match result {
-            Ok(()) => {
-                "Session keys are properly derived and non-zero after handshake".to_string()
-            }
+            Ok(()) => "Session keys are properly derived and non-zero after handshake".to_string(),
             Err(e) => format!("Failed: {}", e),
         },
     }

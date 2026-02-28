@@ -4,12 +4,7 @@ version = "0.1.0"
 edition = "2021"
 description = "Open Protocol Auditor for End-to-End Encryption"
 
-[features]
-default = []
-fourier = ["dep:fourier"]
-
 [dependencies]
-fourier = { path = "../../fourier", optional = true }
 libsignal-protocol = { git = "https://github.com/signalapp/libsignal" }
 clap = { version = "4", features = ["derive"] }
 genpdf = "0.2"
